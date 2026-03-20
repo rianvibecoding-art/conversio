@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Favicon & Theme -->
+    <meta name="theme-color" content="#06b6d4">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 8L56 54H8Z' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="mask-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 8L56 54H8Z' fill='none' stroke='black' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" color="#06b6d4">
+
+    <title>conversio - 3D Neon Marketing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        darker: 'var(--color-bg)', // Mapped to dynamic background
+                        neon: {
+                            cyan: 'var(--color-primary)',   // Mapped to Primary
+                            green: 'var(--color-accent)',   // Mapped to Accent
+                            gold: '#f59e0b',
+                            pink: 'var(--color-secondary)'  // Mapped to Secondary
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #020617;
+            --color-primary: #06b6d4;
+            --color-secondary: #ec4899;
+            --color-accent: #10b981;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Custom Scrollbar untuk Preview JSON */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        
+        /* Highlight sintaks JSON sederhana */
+        .json-key { color: #38bdf8; }
+        .json-string { color: #a7f3d0; }
+        .json-number { color: #fba918; }
+        .json-boolean { color: #f472b6; }
+    </style>
+</head>
+<body class="bg-darker text-slate-200 min-h-screen">
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 relative z-50">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl max-w-sm w-full text-center relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-br from-neon-cyan to-neon-pink opacity-5 pointer-events-none"></div>
+            
+            <!-- Brand & Logo Layout Horizontal -->
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <!-- Logo Mini -->
+                <div id="loginLogoContainer" class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.3)] shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logo-gradient-login" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#06b6d4" />
+                                <stop offset="100%" stop-color="#ec4899" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="url(#logo-gradient-login)"/>
+                        <path d="M19 4L19.8 6.2L22 7L19.8 7.8L19 10L18.2 7.8L16 7L18.2 6.2L19 4Z" fill="url(#logo-gradient-login)"/>
+                        <path d="M5 18L5.5 19.5L7 20L5.5 20.5L5 22L4.5 20.5L3 20L4.5 19.5L5 18Z" fill="url(#logo-gradient-login)"/>
+                    </svg>
+                </div>
+                
+                <h2 id="loginTitle" class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan via-white to-neon-pink">conversio</h2>
+            </div>
+            
+            <p class="text-slate-400 mb-6 text-sm">Masukkan password untuk akses.</p>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <div class="relative">
+                        <input type="password" id="passwordInput" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 pr-10 text-white text-center focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors" placeholder="Password..." autocomplete="current-password">
+                        <button type="button" id="togglePasswordBtn" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white transition-colors focus:outline-none" title="Tampilkan/Sembunyikan Password">
+                            <!-- Eye Open Icon -->
+                            <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <!-- Eye Slashed Icon -->
+                            <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.05 10.05 0 015.458-5.275M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="loginError" class="text-neon-pink text-xs mt-2 hidden font-medium">Password salah. Silakan coba lagi!</p>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-neon-cyan to-neon-pink text-white font-bold py-3 rounded-lg hover:shadow-[0_0_15px_rgba(236,72,153,0.4)] transition-all duration-300 transform active:scale-95">
+                    Akses Tool
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="appContainer" class="hidden">
+        <!-- Header -->
+        <header class="border-b border-slate-800 bg-dark/80 backdrop-blur sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                <!-- Wrapper Kiri/Kanan Mobile -->
+                <div class="flex items-center justify-between w-full md:w-auto md:contents">
+                    
+                    <div class="flex items-center gap-3 md:order-1">
+                        <!-- Logo SVG conversio -->
+                        <div id="headerLogoContainer" class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.3)] relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-br from-neon-cyan to-neon-pink opacity-20 group-hover:opacity-40 transition-opacity duration-300"></div>
+                            <svg class="w-6 h-6 relative z-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#06b6d4" />
+                                        <stop offset="100%" stop-color="#ec4899" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="url(#logo-gradient)"/>
+                                <path d="M19 4L19.8 6.2L22 7L19.8 7.8L19 10L18.2 7.8L16 7L18.2 6.2L19 4Z" fill="url(#logo-gradient)"/>
+                                <path d="M5 18L5.5 19.5L7 20L5.5 20.5L5 22L4.5 20.5L3 20L4.5 19.5L5 18Z" fill="url(#logo-gradient)"/>
+                            </svg>
+                        </div>
+                        <h1 id="headerTitle" class="text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan via-white to-neon-pink">conversio</h1>
+                    </div>
+                    
+                    <!-- Link Creator Rian Labs -->
+                    <a id="creatorLink" href="https://adysheva.com/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-neon-pink/60 px-3 sm:px-4 py-1.5 rounded-full transition-all duration-300 shadow-lg hover:shadow-[0_0_15px_rgba(236,72,153,0.3)] shrink-0 md:order-3">
+                        <span class="text-xs sm:text-sm text-slate-400 group-hover:text-slate-300 transition-colors">Created by</span>
+                        <span id="creatorName" class="text-xs sm:text-sm font-bold bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan to-neon-pink group-hover:from-white group-hover:to-white transition-all duration-300">Rian Labs</span>
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-neon-pink group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+            
+            <!-- Left Panel: Input Form -->
+            <div class="w-full lg:w-1/2 space-y-6">
+                
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl relative z-20">
+                    <div class="mb-4 border-b border-slate-700 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-neon-cyan"></span> Konfigurasi Desain
+                        </h2>
+                        
+                        <!-- Dropdown Load Dummy -->
+                        <div class="relative">
+                            <button id="dummyBtn" type="button" class="flex items-center gap-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 px-3 py-1.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-neon-cyan w-full sm:w-auto justify-between">
+                                <svg class="w-4 h-4 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                Load Dummy
+                                <svg id="dummyChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            
+                            <!-- Dropdown Menu -->
+                            <div id="dummyMenu" class="absolute right-0 mt-2 w-full sm:w-64 bg-slate-800 border border-slate-600 rounded-xl shadow-2xl hidden flex-col overflow-hidden origin-top-right transform transition-all duration-200 scale-95 opacity-0 z-30">
+                                <div class="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-900/50 border-b border-slate-700">Pilih Tema Konten</div>
+                                <button type="button" onclick="promptDummy('digital')" class="flex items-center gap-3 px-4 py-2.5 text-sm text-left text-slate-200 hover:bg-slate-700 hover:text-white transition-colors">
+                                    <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                    Produk Digital
+                                </button>
+                                <button type="button" onclick="promptDummy('fisik')" class="flex items-center gap-3 px-4 py-2.5 text-sm text-left text-slate-200 hover:bg-slate-700 hover:text-white transition-colors">
+                                    <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                                    Produk Fisik
+                                </button>
+                                <button type="button" onclick="promptDummy('jasa')" class="flex items-center gap-3 px-4 py-2.5 text-sm text-left text-slate-200 hover:bg-slate-700 hover:text-white transition-colors">
+                                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                    Jasa / Service
+                                </button>
+                                <button type="button" onclick="promptDummy('event')" class="flex items-center gap-3 px-4 py-2.5 text-sm text-left text-slate-200 hover:bg-slate-700 hover:text-white transition-colors">
+                                    <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    Event / Webinar
+                                </button>
+                                <button type="button" onclick="promptDummy('saas')" class="flex items-center gap-3 px-4 py-2.5 text-sm text-left text-slate-200 hover:bg-slate-700 hover:text-white transition-colors">
+                                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                                    SaaS / Tools
+                                </button>
+                                <div class="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-900/50 border-y border-slate-700">Special Style</div>
+                                <button type="button" onclick="promptDummy('doodle')" class="flex items-center gap-3 px-4 py-2.5 text-sm text-left text-slate-200 hover:bg-slate-700 hover:text-white transition-colors">
+                                    <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                    Doodle Hook Ads
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="promptForm" class="space-y-4">
+                        
+                        <!-- Basic Info -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Layout / Konsep</label>
+                                <select id="layoutType" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-cyan transition-colors">
+                                    <option value="single_hero">Single Hero (Fokus 1 Objek)</option>
+                                    <option value="comparison">Komparasi (Kiri vs Kanan)</option>
+                                    <option value="roadmap_3step" selected>Roadmap / 3-Langkah</option>
+                                    <option value="device_mockup">Layar Gadget / Mockup (Fokus Aplikasi)</option>
+                                    <option value="grid_multi_feature_points">Grid / Multi-Fitur (Banyak Poin)</option>
+                                    <option value="dynamic_burst">Ledakan Objek (Pop-out / Burst)</option>
+                                    <option value="aspirational_promo">Aspirational Promo</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Subjek Utama</label>
+                                <input type="text" id="mainSubject" value="Robot AI lucu dan laptop menyala" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-cyan transition-colors" placeholder="Contoh: Server rack 3D, Pemuda pegang hp">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Tema / Suasana</label>
+                                <select id="themeVibe" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-cyan transition-colors">
+                                    <option value="islamic_neon" selected>Ramadhan / Islamic Neon</option>
+                                    <option value="cyberpunk_tech">Cyberpunk Tech</option>
+                                    <option value="luxury_gold">Luxury Business</option>
+                                    <option value="alert_urgency">Urgency / Diskon</option>
+                                    <option value="modern_glassmorphism">Modern Startup</option>
+                                    <option value="esports_gaming">E-Sports & Gaming</option>
+                                    <option value="ecommerce_megasale">Mega Sale</option>
+                                    <option value="success_lifestyle">Success / Opportunity</option>
+                                    <option value="doodle_hook_ads" class="text-neon-pink font-bold">✍️ Doodle Hook / Sketch Comic</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Dimensi Banner</label>
+                                <select id="aspectRatio" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-cyan transition-colors">
+                                    <option value="1:1">Square (1:1) - Feed/Carousel</option>
+                                    <option value="4:5" selected>Portrait (4:5) - IG/FB Feed</option>
+                                    <option value="9:16">Vertical (9:16) - Story/Reels</option>
+                                    <option value="16:9">Landscape (16:9) - Web/Video</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Doodle Settings -->
+                        <div id="doodleSettingsBlock" class="hidden mt-4 p-5 border border-slate-700 bg-slate-800/60 rounded-xl space-y-4 shadow-inner">
+                            <h3 class="text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                Pengaturan Visual Doodle Hook
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1">Gaya Garis (Line)</label>
+                                    <select id="lineStyle" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+                                        <option value="rough black ink sketch">Rough & Expressive</option>
+                                        <option value="clean bold outline">Clean Comic Bold</option>
+                                        <option value="chaotic scribble">Chaotic & Scribbly</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1">Tekstur Kertas</label>
+                                    <select id="paperTexture" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+                                        <option value="white paper">Clean White</option>
+                                        <option value="off-white cream">Off-White / Cream</option>
+                                        <option value="rough textured paper">Rough / Crumpled</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1">Tipografi</label>
+                                    <select id="typographyStyle" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+                                        <option value="brush marker">Brush Marker</option>
+                                        <option value="hand lettering">Hand Lettering</option>
+                                        <option value="comic bold text">Comic Bold</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-slate-400 leading-relaxed border-l-2 border-red-500 pl-2">
+                                <b>Tips Style Doodle:</b> Gunakan Background warna putih/krem cerah, dengan warna Primary hitam/merah sebagai aksen untuk hasil optimal bergaya *stop-scroll poster*.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Aset Melayang (Elemen, Simbol, Panah, dll)</label>
+                            <input type="text" id="floatingAssets" value="koin emas, ikon roket, lampion bercahaya, chart grafik naik" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-cyan transition-colors" placeholder="Contoh: panah spiral, ledakan komik, bintang coretan">
+                        </div>
+
+                        <!-- Colors -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Background</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="bgColor" value="#0a0a0a" class="h-8 w-8 rounded cursor-pointer bg-slate-800 border-0">
+                                    <span class="text-sm text-slate-300" id="bgColorHex">#0A0A0A</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Primary</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="color1" value="#06b6d4" class="h-8 w-8 rounded cursor-pointer bg-slate-800 border-0">
+                                    <span class="text-sm text-slate-300" id="color1Hex">#06B6D4</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Secondary</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="color2" value="#f59e0b" class="h-8 w-8 rounded cursor-pointer bg-slate-800 border-0">
+                                    <span class="text-sm text-slate-300" id="color2Hex">#F59E0B</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-1">Tertiary</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="color3" value="#ec4899" class="h-8 w-8 rounded cursor-pointer bg-slate-800 border-0">
+                                    <span class="text-sm text-slate-300" id="color3Hex">#EC4899</span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+                    <h2 class="text-lg font-bold text-white mb-4 border-b border-slate-700 pb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-neon-pink"></span> Teks & Copywriting (Overlay)
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Headline Utama</label>
+                            <input type="text" id="headline" value="Ramadhan Vibe Coding Camp" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white font-bold focus:outline-none focus:border-neon-pink transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Sub-headline / Hook Text</label>
+                            <input type="text" id="subheadline" value="Bangun App AI Tanpa Coding? Cukup 3 Hari!" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-pink transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Teks Tombol CTA (Call To Action)</label>
+                            <input type="text" id="ctaText" value="DAFTAR SEKARANG!" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-pink transition-colors">
+                        </div>
+
+                        <!-- Dynamic Points Repeater Block -->
+                        <div id="pointsBlock" class="hidden mt-5 pt-4 border-t border-slate-800">
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="text-sm font-medium text-slate-300">Daftar Poin (Bullet Points)</label>
+                                <button id="addPointBtn" type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-700 hover:border-neon-cyan hover:text-white transition focus:outline-none">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                    Tambah Poin
+                                </button>
+                            </div>
+
+                            <div id="pointsList" class="space-y-2">
+                                <!-- rows injected by JS -->
+                            </div>
+
+                            <p class="mt-2 text-xs text-slate-500">
+                                Tips: 3–6 poin paling enak dibaca untuk layout Grid/Multi-Fitur.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- Penutup Left Panel -->
+
+            <!-- Right Panel: JSON Preview -->
+            <div class="w-full lg:w-1/2 flex flex-col h-[calc(100vh-8rem)] sticky top-24">
+                <div class="bg-[#1e1e1e] border border-slate-700 rounded-xl flex-grow flex flex-col shadow-2xl overflow-hidden relative group">
+                    
+                    <!-- Toolbar -->
+                    <div class="bg-slate-800/50 border-b border-slate-700 px-4 py-3 flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-300 text-sm font-mono">payload.json</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/20 text-green-400">LIVE</span>
+                        </div>
+                        <button id="copyBtn" class="flex items-center gap-2 bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-neon-cyan">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            Copy JSON
+                        </button>
+                    </div>
+
+                    <!-- Code Area -->
+                    <div class="p-4 overflow-y-auto flex-grow relative">
+                        <div id="copyToast" class="absolute top-4 right-4 bg-neon-green text-darker text-sm font-bold px-3 py-1 rounded opacity-0 transition-opacity duration-300 pointer-events-none">Copied!</div>
+                        <pre class="font-mono text-sm leading-relaxed" id="jsonOutput"></pre>
+                    </div>
+                </div>
+            </div> <!-- Penutup Right Panel -->
+
+        </main>
+    </div>
+
+    <!-- Custom Confirm Modal (Load Dummy) -->
+    <div id="dummyConfirmModal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-darker/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 shadow-2xl max-w-sm w-full transform scale-95 transition-transform duration-300 relative overflow-hidden" id="dummyConfirmBox">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-cyan to-neon-pink"></div>
+            <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5 text-neon-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                Timpa Data Saat Ini?
+            </h3>
+            <p class="text-sm text-slate-400 mb-6">Memuat data dummy akan mengganti semua teks dan pengaturan yang sudah Anda masukkan di form.</p>
+            <div class="flex gap-3 justify-end">
+                <button type="button" id="cancelDummyBtn" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors focus:outline-none">Batal</button>
+                <button type="button" id="confirmDummyBtn" class="px-4 py-2 text-sm font-bold text-darker bg-gradient-to-r from-neon-cyan to-neon-pink hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] rounded-lg transition-all focus:outline-none">Ya, Timpa Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div id="globalToast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-[70] bg-slate-800 border border-slate-700 text-white px-5 py-3.5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <div id="toastIcon" class="w-8 h-8 rounded-full bg-gradient-to-br from-neon-green/20 to-emerald-500/20 border border-neon-green/50 flex items-center justify-center text-neon-green shadow-[0_0_10px_rgba(16,185,129,0.3)] shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+        </div>
+        <p id="toastMessage" class="text-sm font-semibold tracking-wide">Notifikasi</p>
+    </div>
+
+    <script>
+        // DOM Elements
+        const inputs = document.querySelectorAll('input:not(.point-input), select');
+        const bgColor = document.getElementById('bgColor');
+        const color1 = document.getElementById('color1');
+        const color2 = document.getElementById('color2');
+        const color3 = document.getElementById('color3');
+        const bgColorHex = document.getElementById('bgColorHex');
+        const color1Hex = document.getElementById('color1Hex');
+        const color2Hex = document.getElementById('color2Hex');
+        const color3Hex = document.getElementById('color3Hex');
+        const jsonOutput = document.getElementById('jsonOutput');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyToast = document.getElementById('copyToast');
+        
+        // Layout Elements (untuk fitur Points Repeater)
+        const layoutTypeInput = document.getElementById('layoutType');
+        const pointsBlock = document.getElementById('pointsBlock');
+        const pointsList = document.getElementById('pointsList');
+        const addPointBtn = document.getElementById('addPointBtn');
+
+        // Theme Elements (untuk fitur Doodle Hook)
+        const themeVibeInput = document.getElementById('themeVibe');
+        const doodleSettingsBlock = document.getElementById('doodleSettingsBlock');
+        const lineStyleInput = document.getElementById('lineStyle');
+        const paperTextureInput = document.getElementById('paperTexture');
+        const typographyStyleInput = document.getElementById('typographyStyle');
+
+        // State untuk Bullet Points
+        let pointsData = [];
+
+        // Auth Elements
+        const loginScreen = document.getElementById('loginScreen');
+        const appContainer = document.getElementById('appContainer');
+        const loginForm = document.getElementById('loginForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginError = document.getElementById('loginError');
+
+        // Toggle Password Elements
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+        const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+
+        const ACCESS_PASSWORD = 'cuanvirtual.com';
+
+        // --- Toggle Password Visibility ---
+        togglePasswordBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            
+            if (isPassword) {
+                eyeOpenIcon.classList.add('hidden');
+                eyeClosedIcon.classList.remove('hidden');
+            } else {
+                eyeOpenIcon.classList.remove('hidden');
+                eyeClosedIcon.classList.add('hidden');
+            }
+            passwordInput.focus();
+        });
+
+        // --- Bullet Points Repeater Logic ---
+        function renderPoints() {
+            pointsList.innerHTML = '';
+            pointsData.forEach((pt, index) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2 mb-2 transition-all';
+                row.innerHTML = `
+                    <input type="text" class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:outline-none focus:ring-1 focus:ring-neon-cyan focus:border-neon-cyan text-sm text-white point-input"
+                           placeholder="Contoh: Bonus Template Siap Pakai..." value="${pt}" data-index="${index}">
+                    <button type="button" class="shrink-0 rounded-lg border border-slate-700 bg-slate-800 p-2.5 hover:bg-slate-700 hover:border-neon-pink hover:text-neon-pink transition-colors text-slate-400 delete-point-btn" data-index="${index}" aria-label="Hapus poin">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                    </button>
+                `;
+                pointsList.appendChild(row);
+            });
+
+            document.querySelectorAll('.point-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    pointsData[e.target.dataset.index] = e.target.value;
+                    generateJSON();
+                });
+            });
+
+            document.querySelectorAll('.delete-point-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = e.currentTarget.dataset.index;
+                    pointsData.splice(idx, 1);
+                    renderPoints();
+                    generateJSON();
+                });
+            });
+        }
+
+        function handleLayoutChange(value) {
+            const isPointsLayout = value === 'grid_multi_feature_points';
+            if (isPointsLayout) {
+                pointsBlock.classList.remove('hidden');
+                if (pointsData.length === 0) {
+                    pointsData = ["", "", ""];
+                }
+                renderPoints();
+            } else {
+                pointsBlock.classList.add('hidden');
+            }
+        }
+
+        addPointBtn.addEventListener('click', () => {
+            pointsData.push("");
+            renderPoints();
+            generateJSON();
+        });
+
+        // --- Theme (Doodle Hook) Logic ---
+        function handleThemeChange(value) {
+            if (value === 'doodle_hook_ads') {
+                doodleSettingsBlock.classList.remove('hidden');
+            } else {
+                doodleSettingsBlock.classList.add('hidden');
+            }
+        }
+
+        themeVibeInput.addEventListener('change', (e) => {
+            handleThemeChange(e.target.value);
+            generateJSON();
+        });
+
+
+        // Dummy Menu & Modal Elements
+        const dummyBtn = document.getElementById('dummyBtn');
+        const dummyMenu = document.getElementById('dummyMenu');
+        const dummyChevron = document.getElementById('dummyChevron');
+        const dummyConfirmModal = document.getElementById('dummyConfirmModal');
+        const dummyConfirmBox = document.getElementById('dummyConfirmBox');
+        const cancelDummyBtn = document.getElementById('cancelDummyBtn');
+        const confirmDummyBtn = document.getElementById('confirmDummyBtn');
+        const globalToast = document.getElementById('globalToast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        let pendingDummyKey = null;
+
+        // --- Data Dummy Profiles ---
+        const dummyData = {
+            'digital': {
+                name: "Produk Digital",
+                data: {
+                    layoutType: 'single_hero', 
+                    mainSubject: 'Tablet 3D menampilkan sampul e-book bercahaya, gembok digital terbuka',
+                    themeVibe: 'esports_gaming', aspectRatio: '1:1', 
+                    floatingAssets: 'ikon play, bintang 3d, koin kripto, partikel neon',
+                    bgColor: '#0f172a', color1: '#a855f7', color2: '#ec4899', color3: '#0ea5e9',
+                    headline: 'MASTERCLASS VIDEO EDITING', 
+                    subheadline: 'Bongkar Rahasia VTuber & Streamer Top!', ctaText: 'Akses Modul Sekarang',
+                    points: []
+                }
+            },
+            'fisik': {
+                name: "Produk Fisik",
+                data: {
+                    layoutType: 'dynamic_burst', 
+                    mainSubject: 'Sepatu sneaker futuristik melayang, sol bercahaya neon',
+                    themeVibe: 'ecommerce_megasale', aspectRatio: '4:5', 
+                    floatingAssets: 'kotak sepatu terbuka, kupon diskon melayang, confetti, tag harga 50%',
+                    bgColor: '#18181b', color1: '#ef4444', color2: '#facc15', color3: '#ffffff',
+                    headline: 'MEGA SALE SNEAKER HEAD', 
+                    subheadline: 'Diskon Gila-gilaan Tengah Malam! Stok Terbatas', ctaText: 'Amankan Ukuranmu >',
+                    points: []
+                }
+            },
+            'jasa': {
+                name: "Jasa / Service",
+                data: {
+                    layoutType: 'grid_multi_feature_points', 
+                    mainSubject: 'Hologram jabat tangan 3D di atas meja kaca',
+                    themeVibe: 'modern_glassmorphism', aspectRatio: '16:9', 
+                    floatingAssets: 'ikon koper, grafik naik, panah target, lencana garansi',
+                    bgColor: '#020617', color1: '#3b82f6', color2: '#06b6d4', color3: '#10b981',
+                    headline: 'SCALE UP BISNISMU 10X', 
+                    subheadline: 'Konsultasi Gratis dengan Expert Digital Marketing Kami.', ctaText: 'Jadwalkan Sesi (Free)',
+                    points: ['Konsultasi Strategi 1-on-1', 'Audit Social Media Gratis', 'Garansi Peningkatan Traffic']
+                }
+            },
+            'event': {
+                name: "Event / Webinar",
+                data: {
+                    layoutType: 'roadmap_3step', 
+                    mainSubject: 'Robot AI imut memakai kacamata VR, laptop menyala',
+                    themeVibe: 'islamic_neon', aspectRatio: '4:5', 
+                    floatingAssets: 'ikon kalender, roket 3d, piala emas, sertifikat melayang',
+                    bgColor: '#0f172a', color1: '#10b981', color2: '#f59e0b', color3: '#ec4899',
+                    headline: '3 HARI JAGO BIKIN APP AI', 
+                    subheadline: 'Tanpa Coding, Tanpa Pusing. Khusus Pemula!', ctaText: 'Daftar Bootcamp',
+                    points: []
+                }
+            },
+            'saas': {
+                name: "SaaS / Tools",
+                data: {
+                    layoutType: 'device_mockup', 
+                    mainSubject: 'Server rack 3D transparan, aliran data bercahaya',
+                    themeVibe: 'cyberpunk_tech', aspectRatio: '16:9', 
+                    floatingAssets: 'dashboard UI melayang, ikon awan, gembok keamanan, logo roket',
+                    bgColor: '#000000', color1: '#0ea5e9', color2: '#10b981', color3: '#f43f5e',
+                    headline: 'HOSTING ANTI DOWN 99.9%', 
+                    subheadline: 'Migrasi sekarang, rasakan kecepatan server secepat kilat.', ctaText: 'Mulai Trial 14 Hari',
+                    points: []
+                }
+            },
+            'doodle': {
+                name: "Doodle Hook Ads",
+                data: {
+                    layoutType: 'single_hero', 
+                    mainSubject: 'Tangan menarik tuas rem tangan mobil dari dalam layar smartphone',
+                    themeVibe: 'doodle_hook_ads', aspectRatio: '4:5', 
+                    floatingAssets: 'panah melengkung, ledakan komik, garis gerak cepat, bintang coretan, scribble',
+                    bgColor: '#fdfdfd', color1: '#ef4444', color2: '#000000', color3: '#ffffff',
+                    headline: 'Rem Tangan Buat Jari Penonton!', 
+                    subheadline: 'Hook 3 Detik', ctaText: 'Pelajari Selengkapnya',
+                    lineStyle: 'rough black ink sketch', paperTexture: 'white paper', typographyStyle: 'brush marker',
+                    points: []
+                }
+            }
+        };
+
+        // --- Dropdown Logic ---
+        function toggleDummyMenu() {
+            const isHidden = dummyMenu.classList.contains('hidden');
+            if (isHidden) {
+                dummyMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    dummyMenu.classList.remove('scale-95', 'opacity-0');
+                    dummyChevron.classList.add('rotate-180');
+                }, 10);
+            } else {
+                dummyMenu.classList.add('scale-95', 'opacity-0');
+                dummyChevron.classList.remove('rotate-180');
+                setTimeout(() => dummyMenu.classList.add('hidden'), 200);
+            }
+        }
+
+        dummyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDummyMenu();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!dummyMenu.contains(e.target) && !dummyBtn.contains(e.target)) {
+                if (!dummyMenu.classList.contains('hidden')) toggleDummyMenu();
+            }
+        });
+
+        function promptDummy(key) {
+            toggleDummyMenu(); 
+            pendingDummyKey = key;
+            dummyConfirmModal.classList.remove('hidden', 'pointer-events-none');
+            setTimeout(() => {
+                dummyConfirmModal.classList.remove('opacity-0');
+                dummyConfirmBox.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeDummyModal() {
+            dummyConfirmModal.classList.add('opacity-0');
+            dummyConfirmBox.classList.add('scale-95');
+            setTimeout(() => {
+                dummyConfirmModal.classList.add('hidden', 'pointer-events-none');
+                pendingDummyKey = null;
+            }, 300);
+        }
+
+        function showGlobalToast(message) {
+            toastMessage.textContent = message;
+            globalToast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            setTimeout(() => {
+                globalToast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3000);
+        }
+
+        cancelDummyBtn.addEventListener('click', closeDummyModal);
+        
+        confirmDummyBtn.addEventListener('click', () => {
+            if (pendingDummyKey && dummyData[pendingDummyKey]) {
+                const profile = dummyData[pendingDummyKey];
+                const d = profile.data;
+                
+                // Isi Form Dasar
+                document.getElementById('layoutType').value = d.layoutType;
+                document.getElementById('mainSubject').value = d.mainSubject;
+                document.getElementById('themeVibe').value = d.themeVibe;
+                document.getElementById('aspectRatio').value = d.aspectRatio;
+                document.getElementById('floatingAssets').value = d.floatingAssets;
+                bgColor.value = d.bgColor;
+                color1.value = d.color1;
+                color2.value = d.color2;
+                color3.value = d.color3;
+                document.getElementById('headline').value = d.headline;
+                document.getElementById('subheadline').value = d.subheadline;
+                document.getElementById('ctaText').value = d.ctaText;
+                
+                // Isi Form Khusus Doodle
+                if (d.lineStyle) lineStyleInput.value = d.lineStyle;
+                if (d.paperTexture) paperTextureInput.value = d.paperTexture;
+                if (d.typographyStyle) typographyStyleInput.value = d.typographyStyle;
+
+                // Sync State Poin & Visibility Khusus
+                pointsData = d.points ? [...d.points] : [];
+                handleLayoutChange(d.layoutType);
+                handleThemeChange(d.themeVibe);
+                
+                generateJSON();
+                closeDummyModal();
+                showGlobalToast(`Dummy data loaded: ${profile.name}`);
+            }
+        });
+
+        function checkAuth() {
+            if (localStorage.getItem('conversio_auth_granted') === 'true') {
+                loginScreen.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+                generateJSON(); 
+            } else {
+                loginScreen.classList.remove('hidden');
+                appContainer.classList.add('hidden');
+            }
+        }
+
+        // Handle Login Submit
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (passwordInput.value === ACCESS_PASSWORD) {
+                localStorage.setItem('conversio_auth_granted', 'true');
+                loginError.classList.add('hidden');
+                checkAuth();
+            } else {
+                loginError.classList.remove('hidden');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        // Theme Prompt Mapping
+        const themePrompts = {
+            'islamic_neon': 'Dark night sky background, glowing crescent moon, hanging ornate lanterns (fanoos), ramadhan vibe, starry night.',
+            'cyberpunk_tech': 'Dark cyberpunk aesthetic, glowing grid lines, high-tech server room background, holographic displays, binary code floating.',
+            'luxury_gold': 'Dark elegant background, black marble texture, golden lighting, premium luxury feel, sparkling light particles.',
+            'alert_urgency': 'High contrast dark background with intense red and yellow emergency lighting, warning tape patterns, dynamic action lines.',
+            'modern_glassmorphism': 'Clean modern aesthetic, frosted glass elements (glassmorphism), soft gradient background, professional tech startup vibe, bright studio lighting.',
+            'esports_gaming': 'Vibrant e-sports gaming aesthetic, dark purple and bright pink neon lights, dynamic glowing particles, 3D pop art style, high energy atmosphere.',
+            'ecommerce_megasale': 'Festive mega sale aesthetic, 3D spotlight podium, floating confetti, shopping carnival vibe, bright and vibrant promotional atmosphere.',
+            'success_lifestyle': 'Aspiring lifestyle atmosphere. Bright modern environment with premium tone. Subtle visual elements symbolizing growth, achievement, opportunity. Clean professional color grading suitable for promotional marketing. Confident, optimistic, high-energy advertising mood.',
+            'doodle_hook_ads': 'Hand-drawn sketch illustration, comic advertising style, raw imperfect marker lines, stop-scroll visual hook.'
+        };
+
+        // Layout Prompt Mapping
+        const layoutPrompts = {
+            'single_hero': 'Central focal point composition. The main subject is prominently displayed in the center with dramatic lighting.',
+            'comparison': 'Split screen comparison layout (A/B testing style). Left side has darker, problematic tones (red/gray). Right side has bright, successful tones (green/gold).',
+            'roadmap_3step': '3-step journey composition. Glowing interconnected paths or arrows linking three distinct illuminated areas representing steps or days.',
+            'device_mockup': 'Centerpiece is a glowing 3D device mockup (smartphone or laptop). The screen emits a bright holographic glow, surrounded by floating UI/UX elements, charts, and notifications.',
+            'grid_multi_feature_points': 'A structured multi-section layout. The canvas features glowing cards or pedestals, each highlighting different icons evenly distributed across the scene.',
+            'dynamic_burst': 'Dynamic explosive composition. Elements are bursting outwards from the center towards the camera, creating a sense of high energy, abundance, and depth (pop-out effect).',
+            'aspirational_promo': 'Premium promotional banner composition. Strong central subject with cinematic framing. Layered depth composition (foreground, midground, background). Balanced empty space for bold headline and CTA. Modern advertising structure with clear visual hierarchy. High contrast lighting and professional marketing layout.'
+        };
+
+        // Event listener saat Layout Type diubah secara manual
+        layoutTypeInput.addEventListener('change', (e) => {
+            handleLayoutChange(e.target.value);
+            generateJSON();
+        });
+
+        // Single Source of Truth: Ambil semua data form terpusat
+        function getFormData() {
+            return {
+                layoutType: document.getElementById('layoutType').value,
+                themeVibe: document.getElementById('themeVibe').value,
+                aspectRatio: document.getElementById('aspectRatio').value,
+                mainSubject: document.getElementById('mainSubject').value,
+                floatingAssets: document.getElementById('floatingAssets').value,
+                bgColor: document.getElementById('bgColor').value,
+                color1: document.getElementById('color1').value,
+                color2: document.getElementById('color2').value,
+                color3: document.getElementById('color3').value,
+                headline: document.getElementById('headline').value,
+                subheadline: document.getElementById('subheadline').value,
+                ctaText: document.getElementById('ctaText').value,
+                points: pointsData.map(p => p.trim()).filter(Boolean),
+                // Specific for Doodle style
+                lineStyle: lineStyleInput.value,
+                paperTexture: paperTextureInput.value,
+                typographyStyle: typographyStyleInput.value
+            };
+        }
+
+        // Generate JSON Function
+        function generateJSON() {
+            // Ambil Data via SOT
+            const data = getFormData();
+
+            // Kondisi Flags
+            const isGridLayout = data.layoutType === 'grid_multi_feature_points';
+            const isDoodle = data.themeVibe === 'doodle_hook_ads';
+
+            // Update Hex Text UI
+            bgColorHex.textContent = data.bgColor.toUpperCase();
+            color1Hex.textContent = data.color1.toUpperCase();
+            color2Hex.textContent = data.color2.toUpperCase();
+            color3Hex.textContent = data.color3.toUpperCase();
+
+            let imagePrompt = "";
+            let negativePrompt = "ugly, flat, 2d, blurry, realistic photo, actual text, typography, watermarks"; 
+            
+            // LOGIC BARU: Builder Berdasarkan Style
+            if (isDoodle) {
+                // BASE PROMPT BARU: Doodle Hook Ads
+                imagePrompt = `A hand-drawn advertising poster featuring: ${data.mainSubject}. `;
+                imagePrompt += `Visual style: ${data.lineStyle} illustration, expressive comic linework, ${data.paperTexture} background base (${data.bgColor}). `;
+                imagePrompt += `Color palette: Black and white base composition with bold ${data.color1} (Primary) accent highlights. `;
+                imagePrompt += `Composition layout: ${layoutPrompts[data.layoutType]} Target aspect ratio is ${data.aspectRatio}. `;
+                
+                if (data.floatingAssets) {
+                    imagePrompt += `Include playful doodle elements scattered around: ${data.floatingAssets}. `;
+                }
+                
+                if (isGridLayout && data.points.length > 0) {
+                    imagePrompt += `\n\nKey points to highlight visually (symbolic bullets):\n- ${data.points.join("\n- ")}\n\n`;
+                }
+
+                imagePrompt += `Typography context: Leave clean space for a strong ${data.typographyStyle} headline area ("${data.headline}"), supporting hook text ("${data.subheadline}"), and CTA ("${data.ctaText}"). `;
+                imagePrompt += `Overall vibe: Social media stop-scroll ad concept, raw marker illustration style, persuasive poster layout, high contrast, imperfect human-drawn feel. (Do not render exact typography into the image, just leave appropriate space).`;
+                
+                // Override Negative Prompt khusus Doodle
+                negativePrompt = "realistic photo, glossy 3d render, cinematic lighting, futuristic neon, polished vector corporate, smooth clean flat illustration, photorealistic product shot, 3d, cgi, complex gradients, actual text";
+                
+            } else if (data.layoutType === 'aspirational_promo') {
+                // BASE PROMPT LAMA: Cinematic Promo
+                imagePrompt = `A premium cinematic promotional marketing banner. `;
+                imagePrompt += `Strong advertising composition. `;
+                imagePrompt += `Target aspect ratio is ${data.aspectRatio}. `;
+                imagePrompt += `Central focus: ${data.mainSubject}. `;
+                imagePrompt += `Background layered depth environment with aspirational atmosphere (modern city, bright sky, luxury lifestyle, or success-themed setting). Background base color is ${data.bgColor}. `;
+                
+                if (data.floatingAssets) {
+                    imagePrompt += `Include symbolic visual elements related to growth or opportunity: ${data.floatingAssets}. `;
+                }
+
+                imagePrompt += `Professional color grading using ${data.color1} as dominant tone and ${data.color2} as accent. `;
+                imagePrompt += `Sharp focus, high contrast, commercial photography style. `;
+                imagePrompt += `Clean space reserved for bold headline ("${data.headline}") and CTA ("${data.ctaText}") placement. `;
+                imagePrompt += `No actual text, no typography, no watermark. `;
+                
+                negativePrompt = "blurry, low quality, distorted faces, bad anatomy, extra fingers, watermark, logo, text, typography, misspelled words, messy layout, cheap clipart, overexposed lighting, flat composition";
+                
+            } else {
+                // BASE PROMPT LAMA: 3D Engine
+                imagePrompt = `A highly detailed 3D digital marketing ad banner graphic. `;
+                imagePrompt += `Target aspect ratio is ${data.aspectRatio}. `;
+                imagePrompt += `${layoutPrompts[data.layoutType]} `;
+                imagePrompt += `${themePrompts[data.themeVibe]} `;
+                imagePrompt += `The scene has a solid or subtly textured background base color of ${data.bgColor}. `;
+                imagePrompt += `Main subject: ${data.mainSubject}, rendered in glossy 3D style. `;
+                
+                if(data.floatingAssets) {
+                    imagePrompt += `Floating around the scene are: ${data.floatingAssets}. `;
+                }
+                
+                imagePrompt += `Lighting is cinematic, utilizing strong chiaroscuro. The elements are illuminated by glowing neon accents of ${data.color1}, ${data.color2}, and ${data.color3}. `;
+                
+                if (isGridLayout && data.points.length > 0) {
+                    imagePrompt += `\n\nKey points to highlight (short bullets):\n- ${data.points.join("\n- ")}\n\n`;
+                }
+    
+                imagePrompt += `Leave clean negative space for typography overlays: Headline ("${data.headline}"), Sub-headline ("${data.subheadline}"), and a CTA Button ("${data.ctaText}"). `;
+                imagePrompt += `The overall style is gamified, premium, thumb-stopping, 8k resolution, Unreal Engine 5 render style. (Do not render the actual text typography into the image, just leave appropriate space).`;
+            }
+
+            // Struktur JSON
+            const payload = {
+                "metadata": {
+                    "version": "1.0",
+                    "target_platform": "Facebook/Instagram Ads",
+                    "aspect_ratio": data.aspectRatio,
+                    "theme_vibe": data.themeVibe
+                },
+                "ai_generation_settings": {
+                    "model": "dall-e-3",
+                    "prompt": imagePrompt,
+                    "negative_prompt": negativePrompt,
+                    "style": "vivid"
+                },
+                "design_system": {
+                    "layout_type": data.layoutType,
+                    "main_subject": data.mainSubject,
+                    "floating_assets": data.floatingAssets ? data.floatingAssets.split(',').map(s => s.trim()).filter(Boolean) : [],
+                    "color_palette": {
+                        "background_base": data.bgColor,
+                        "primary_glow": data.color1,
+                        "secondary_glow": data.color2,
+                        "tertiary_glow": data.color3
+                    },
+                    "doodle_settings": isDoodle ? {
+                        "line_style": data.lineStyle,
+                        "paper_texture": data.paperTexture,
+                        "typography_style": data.typographyStyle
+                    } : undefined
+                },
+                "overlay_text_config": {
+                    "instruction": "Render these text layers on top of the generated background image.",
+                    "elements": {
+                        "headline": {
+                            "text": data.headline,
+                            "style": isDoodle ? `${data.typographyStyle}, Custom hand lettered look` : "Extra Bold, 3D Extrude, Gradient Fill, Heavy Drop Shadow",
+                            "position": "top-center"
+                        },
+                        "sub_headline": {
+                            "text": data.subheadline,
+                            "style": isDoodle ? "Scribbled marker subtext, contrasting background patch" : "Semi-Bold, Glowing neon effect, White",
+                            "position": "below headline"
+                        },
+                        "cta_button": {
+                            "text": data.ctaText,
+                            "style": isDoodle ? "Rough hand-drawn box with directional arrow" : "Pill-shaped, glowing background, pulsing animation effect",
+                            "position": "bottom-center"
+                        }
+                    }
+                }
+            };
+
+            // Hapus node doodle_settings jika bukan mode Doodle agar payload tetap clean
+            if (!isDoodle) {
+                delete payload.design_system.doodle_settings;
+            }
+
+            if (isGridLayout && data.points.length > 0) {
+                payload.overlay_text_config.elements.points = data.points;
+            }
+
+            // Format JSON ke HTML
+            const jsonString = JSON.stringify(payload, null, 4);
+            jsonOutput.innerHTML = syntaxHighlight(jsonString);
+        }
+
+        function syntaxHighlight(json) {
+            json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+                let cls = 'json-number';
+                if (/^"/.test(match)) {
+                    if (/:$/.test(match)) {
+                        cls = 'json-key';
+                    } else {
+                        cls = 'json-string';
+                    }
+                } else if (/true|false/.test(match)) {
+                    cls = 'json-boolean';
+                } else if (/null/.test(match)) {
+                    cls = 'text-slate-500';
+                }
+                return '<span class="' + cls + '">' + match + '</span>';
+            });
+        }
+
+        // Event Listeners untuk form utama dan doodle settings
+        inputs.forEach(input => {
+            input.addEventListener('input', generateJSON);
+            input.addEventListener('change', generateJSON);
+        });
+        
+        [lineStyleInput, paperTextureInput, typographyStyleInput].forEach(el => {
+            el.addEventListener('change', generateJSON);
+        });
+
+        // Copy to Clipboard
+        copyBtn.addEventListener('click', () => {
+            const pureText = jsonOutput.innerText;
+            const textArea = document.createElement("textarea");
+            textArea.value = pureText;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            textArea.style.top = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                copyToast.textContent = "Copied!";
+                copyToast.classList.remove('bg-red-500', 'text-white', 'opacity-0');
+                copyToast.classList.add('bg-neon-green', 'text-darker', 'opacity-100');
+                
+                const originalHTML = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Copied!`;
+                
+                setTimeout(() => {
+                    copyToast.classList.remove('opacity-100');
+                    copyToast.classList.add('opacity-0');
+                    copyBtn.innerHTML = originalHTML;
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+                copyToast.textContent = "Gagal disalin!";
+                copyToast.classList.remove('bg-neon-green', 'text-darker', 'opacity-0');
+                copyToast.classList.add('bg-red-500', 'text-white', 'opacity-100');
+                
+                setTimeout(() => {
+                    copyToast.classList.remove('opacity-100');
+                    copyToast.classList.add('opacity-0');
+                }, 2000);
+            }
+            document.body.removeChild(textArea);
+        });
+
+        handleLayoutChange(layoutTypeInput.value); 
+        handleThemeChange(themeVibeInput.value);
+        checkAuth();
+    </script>
+    <!-- CONFIG LOADER -->
+    <script>
+        (async function loadConfig() {
+            function getLogoSVG(style, sizeClass, idSuffix) {
+                 const gradientId = `logo-gradient-config-${idSuffix}`;
+                 const svgs = {
+                    spark_gradient: `<svg class="${sizeClass}" fill="none" viewBox="0 0 24 24" stroke="url(#${gradientId})"><defs><linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--color-primary)" /><stop offset="100%" stop-color="var(--color-secondary)" /></linearGradient></defs><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z"/></svg>`,
+                    lightning_bolt: `<svg class="${sizeClass}" fill="none" viewBox="0 0 24 24" stroke="url(#${gradientId})"><defs><linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--color-primary)" /><stop offset="100%" stop-color="var(--color-secondary)" /></linearGradient></defs><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" fill="url(#${gradientId})" class="opacity-20"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+                    abstract_triangle: `<svg class="${sizeClass}" fill="none" viewBox="0 0 24 24" stroke="url(#${gradientId})"><defs><linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--color-primary)" /><stop offset="100%" stop-color="var(--color-secondary)" /></linearGradient></defs><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4L4 20h16L12 4z"/></svg>`,
+                    minimal_circle: `<svg class="${sizeClass}" fill="none" viewBox="0 0 24 24" stroke="url(#${gradientId})"><defs><linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--color-primary)" /><stop offset="100%" stop-color="var(--color-secondary)" /></linearGradient></defs><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="url(#${gradientId})"/></svg>`
+                };
+                return svgs[style] || svgs.spark_gradient;
+            }
+
+            try {
+                // Gunakan try-catch saat pembentukan URL untuk mendeteksi base URI yang tidak valid (misal di iframe blob)
+                let configUrl;
+                try {
+                    configUrl = new URL('config.json', document.baseURI);
+                } catch(err) {
+                    return; // Abaikan fetch jika environment tidak mendukung
+                }
+                
+                // Lewati proses pemuatan config secara aman di local blob
+                if (configUrl.protocol === 'blob:' || configUrl.protocol === 'data:' || configUrl.protocol === 'file:') {
+                    return;
+                }
+
+                const response = await fetch(configUrl);
+                if (!response.ok) return; 
+                const config = await response.json();
+
+                if(config.theme) {
+                    const root = document.documentElement;
+                    root.style.setProperty('--color-bg', config.theme.background);
+                    root.style.setProperty('--color-primary', config.theme.primary);
+                    root.style.setProperty('--color-secondary', config.theme.secondary);
+                    root.style.setProperty('--color-accent', config.theme.accent);
+                }
+
+                if(config.app_name) {
+                    document.title = config.app_name + " - 3D Neon Marketing";
+                    const loginTitle = document.getElementById('loginTitle');
+                    if(loginTitle) loginTitle.textContent = config.app_name;
+                    const headerTitle = document.getElementById('headerTitle');
+                    if(headerTitle) headerTitle.textContent = config.app_name;
+                }
+                
+                if(config.footer) {
+                     const creatorName = document.getElementById('creatorName');
+                     if(creatorName && config.footer.claim) {
+                         creatorName.textContent = config.footer.claim;
+                         const prevSpan = creatorName.previousElementSibling;
+                         if(prevSpan && prevSpan.tagName === 'SPAN' && prevSpan.textContent.includes('Created by')) {
+                             prevSpan.style.display = 'none';
+                         }
+                     }
+                     const creatorLink = document.getElementById('creatorLink');
+                     if(creatorLink) {
+                         if(config.footer.permalink) creatorLink.href = config.footer.permalink;
+                         if(config.footer.new_tab !== undefined) creatorLink.target = config.footer.new_tab ? "_blank" : "_self";
+                     }
+                }
+
+                if(config.logo_style) {
+                    const loginLogo = document.getElementById('loginLogoContainer');
+                    if(loginLogo) loginLogo.innerHTML = getLogoSVG(config.logo_style, "w-7 h-7", "login");
+                    const headerLogo = document.getElementById('headerLogoContainer');
+                    if(headerLogo) {
+                        const glowDiv = `<div class="absolute inset-0 bg-gradient-to-br from-neon-cyan to-neon-pink opacity-20 group-hover:opacity-40 transition-opacity duration-300"></div>`;
+                        headerLogo.innerHTML = glowDiv + getLogoSVG(config.logo_style, "w-6 h-6 relative z-10", "header");
+                    }
+                }
+            } catch (e) {
+                // Ditangkap secara senyap agar tidak mengganggu antarmuka console
+                console.warn("Config load skipped or failed: environment check.");
+            }
+        })();
+    </script>
+
+</body>
+</html>

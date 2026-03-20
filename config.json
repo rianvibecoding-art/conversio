@@ -1,0 +1,25 @@
+{
+    "app_name": "Conversio",
+    "logo_style": "minimal_circle",
+    "theme": {
+        "primary": "#ff4929",
+        "secondary": "#30c2f3",
+        "accent": "#a0ff52",
+        "background": "#020617"
+    },
+    "footer": {
+        "claim": "Created by Rian Labs",
+        "permalink": "https://lynk.id/rianlabs/",
+        "new_tab": true
+    },
+    "ui_settings": {
+        "layout_mode": "default",
+        "glass_effect": true,
+        "compact_mode": false
+    },
+    "meta": {
+        "version": "1.0.0",
+        "generated_at": "2026-03-17T13:48:31.110Z",
+        "system": "rebrand_default"
+    }
+}
